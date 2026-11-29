@@ -220,6 +220,7 @@ export const services: Service[] = [
             { title: "Kira tespitinde hakkaniyet indirimi ve masraflar", slug: "kira-tespit-davasi-hakkaniyet-indirimi" },
             { title: "Kira bedeli, KDV ve stopaj", slug: "kira-bedeli-kdv-stopaj-net-brut" },
             { title: "İşyeri kirası uyuşmazlıkları", slug: "izmir-isyeri-kira-uyusmazliklari" },
+            { title: "İlan sitesi emsalleri ve pazarlık payı (Yargıtay)", slug: "kira-tespit-ilan-sitesi-emsal-pazarlik-payi" },
         ],
         waText: "Merhaba, kira tespit davası konusunda görüşmek istiyorum.",
     },
