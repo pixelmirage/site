@@ -221,6 +221,7 @@ export const services: Service[] = [
             { title: "Kira bedeli, KDV ve stopaj", slug: "kira-bedeli-kdv-stopaj-net-brut" },
             { title: "İşyeri kirası uyuşmazlıkları", slug: "izmir-isyeri-kira-uyusmazliklari" },
             { title: "İlan sitesi emsalleri ve pazarlık payı (Yargıtay)", slug: "kira-tespit-ilan-sitesi-emsal-pazarlik-payi" },
+            { title: "Islahla önceki kira dönemi eklenebilir mi?", slug: "kira-tespit-davasi-islah-onceki-donem" },
         ],
         waText: "Merhaba, kira tespit davası konusunda görüşmek istiyorum.",
     },
