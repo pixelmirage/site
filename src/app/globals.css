@@ -498,3 +498,15 @@
   .kira-doc .kd-annex { break-before: page; page-break-before: always; border-top: 0; padding-top: 0; margin-top: 0; }
   .kira-doc .kd-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Yazı içi dikey fotoğraf: masaüstünde aşırı uzun görünmesin */
+.article-prose figure.portrait-figure img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+.article-prose figure.portrait-figure figcaption {
+  text-align: center;
+}
