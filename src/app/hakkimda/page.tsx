@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Award, BookOpen, Scale } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { OFFICE, PHOTO } from "@/lib/photo";
+import { PHOTO, OFFICE_PHOTOS } from "@/lib/photo";
 import { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { PersonSchema } from "@/components/seo/PersonSchema";
@@ -134,18 +134,23 @@ export default function AboutPage() {
                                 </ul>
                             </div>
 
-                            <figure className="pt-8">
-                                <Image
-                                    src={OFFICE.src}
-                                    alt="İzmir kira avukatı Av. Mert Kağan Çetin'in Dedemhan Plaza'daki büro odası"
-                                    width={OFFICE.width}
-                                    height={OFFICE.height}
-                                    loading="lazy"
-                                    sizes="(min-width: 1024px) 760px, 100vw"
-                                    className="aspect-[4/3] h-auto w-full rounded-2xl object-cover object-[50%_60%] shadow-lg"
-                                />
-                                <figcaption className="mt-2 text-sm text-muted-foreground">Bayraklı Dedemhan Plaza&apos;daki büro</figcaption>
-                            </figure>
+                            <div className="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2">
+                                {[OFFICE_PHOTOS.buro, OFFICE_PHOTOS.gorusmeAlani].map((ph) => (
+                                    <figure key={ph.src}>
+                                        <Image
+                                            src={ph.src}
+                                            alt={ph.alt}
+                                            width={ph.width}
+                                            height={ph.height}
+                                            loading="lazy"
+                                            sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                                            className="aspect-[3/4] h-auto w-full rounded-2xl object-cover shadow-lg"
+                                            style={{ objectPosition: ph.pos }}
+                                        />
+                                        <figcaption className="mt-2 text-sm text-muted-foreground">{ph.caption}</figcaption>
+                                    </figure>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Sidebar / Stats Card */}

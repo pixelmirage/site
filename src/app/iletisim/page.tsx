@@ -7,7 +7,7 @@ import { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { GBP_DIRECTIONS_URL, GBP_EMBED_URL } from "@/lib/gbp";
 import Image from "next/image";
-import { OFFICE, PHOTO } from "@/lib/photo";
+import { OFFICE, PHOTO, OFFICE_PHOTOS } from "@/lib/photo";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 
@@ -197,6 +197,33 @@ export default function ContactPage() {
                                 </CardContent>
                             </Card>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Ofise nasıl gelinir */}
+            <section className="border-t border-slate-200 bg-slate-50 py-16" aria-labelledby="ulasim">
+                <div className="container mx-auto max-w-5xl px-4">
+                    <h2 id="ulasim" className="mb-3 text-3xl font-playfair font-bold text-primary">Ofise nasıl gelinir?</h2>
+                    <p className="mb-8 max-w-3xl text-muted-foreground leading-relaxed">
+                        Büro, Bayraklı Mansuroğlu Mahallesi&apos;ndeki Dedemhan Plaza&apos;nın 17 numaralı dairesindedir. Bina girişi ve lobi aşağıdaki fotoğraflarda görülebilir; yüz yüze görüşmeler randevuyla yapılır.
+                    </p>
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        {[OFFICE_PHOTOS.giris, OFFICE_PHOTOS.lobi].map((ph) => (
+                            <figure key={ph.src}>
+                                <Image
+                                    src={ph.src}
+                                    alt={ph.alt}
+                                    width={ph.width}
+                                    height={ph.height}
+                                    loading="lazy"
+                                    sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
+                                    className="aspect-[3/4] h-auto w-full rounded-2xl object-cover shadow-lg"
+                                    style={{ objectPosition: ph.pos }}
+                                />
+                                <figcaption className="mt-2 text-sm text-muted-foreground">{ph.caption}</figcaption>
+                            </figure>
+                        ))}
                     </div>
                 </div>
             </section>

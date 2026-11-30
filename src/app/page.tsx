@@ -10,7 +10,7 @@ import { services as serviceData, serviceHref, SERVICES_REVIEWED } from "@/lib/s
 import { LAWS, type LawKey } from "@/lib/laws";
 import { GBP_URL, GBP_DIRECTIONS_URL, GBP_EMBED_URL } from "@/lib/gbp";
 import Image from "next/image";
-import { PHOTO, PHOTO_OBJECT, OFFICE_OBJECT } from "@/lib/photo";
+import { PHOTO, PHOTO_OBJECT, OFFICE_OBJECT, OFFICE_PHOTOS } from "@/lib/photo";
 import { SITE_NAME } from "@/lib/site";
 
 const pageTitle = "İzmir Kira Avukatı | Av. Mert Kağan Çetin";
@@ -340,6 +340,19 @@ export default function Home() {
                             <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-secondary underline-offset-4 hover:text-secondary">Google profilini görüntüle</a>
                         </p>
                         <p className="mt-4 text-slate-700">Hizmet bölgesi: İzmir&apos;in tüm ilçeleri (Bayraklı, Bornova, Karşıyaka, Buca, Konak ve diğerleri).</p>
+                        <figure className="mt-6 max-w-xs">
+                            <Image
+                                src={OFFICE_PHOTOS.giris.src}
+                                alt={OFFICE_PHOTOS.giris.alt}
+                                width={OFFICE_PHOTOS.giris.width}
+                                height={OFFICE_PHOTOS.giris.height}
+                                loading="lazy"
+                                sizes="320px"
+                                className="aspect-[4/3] h-auto w-full rounded-xl object-cover shadow"
+                                style={{ objectPosition: OFFICE_PHOTOS.giris.pos }}
+                            />
+                            <figcaption className="mt-2 text-sm text-slate-500">{OFFICE_PHOTOS.giris.caption}</figcaption>
+                        </figure>
                     </div>
                     <div className="overflow-hidden rounded-xl border border-slate-200">
                         <iframe

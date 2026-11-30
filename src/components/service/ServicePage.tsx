@@ -9,12 +9,16 @@ import { CTAs } from "@/components/kira-landing/CTAs";
 import { services, serviceHref, SITE, LAWS, SERVICES_REVIEWED, type Service } from "@/lib/services";
 import { GBP_URL } from "@/lib/gbp";
 import Image from "next/image";
-import { imageObject, OFFICE } from "@/lib/photo";
+import { imageObject, OFFICE_PHOTOS } from "@/lib/photo";
 
-const OFFICE_ALT: Record<string, string> = {
-    "izmir-kiraci-tahliye-davasi-avukati": "Deri koltuklar ve çalışma masasıyla avukatlık bürosu",
-    "izmir-kira-tespit-davasi-avukati": "Büro odasında Atatürk portresi ve pencere önündeki masa",
-    "izmir-kira-arabuluculuk-avukati": "Görüşmeler için hazırlanmış büro odası",
+const SERVICE_PHOTO: Record<string, keyof typeof OFFICE_PHOTOS> = {
+    "izmir-kiraci-tahliye-davasi-avukati": "calismaMasasi",
+    "izmir-kira-tespit-davasi-avukati": "buro",
+    "izmir-kira-uyarlama-davasi-avukati": "masa",
+    "izmir-kira-alacagi-icra-takibi-avukati": "calismaMasasi",
+    "izmir-tahliye-taahhudu-icra-avukati": "masa",
+    "izmir-kira-sozlesmesi-avukati": "buro",
+    "izmir-kira-arabuluculuk-avukati": "gorusmeAlani",
 };
 import { ictihatTopicForService, ICTIHAT_PATH } from "@/lib/blog/ictihat";
 import { postHref, hrefForSlug } from "@/lib/blog/utils";
@@ -207,22 +211,26 @@ export function ServicePage({ service: s }: { service: Service }) {
                 </div>
             </div>
 
-            {OFFICE_ALT[s.slug] && (
-                <section className="py-10">
-                    <figure className="container mx-auto max-w-4xl px-4">
-                        <Image
-                            src={OFFICE.src}
-                            alt={OFFICE_ALT[s.slug]}
-                            width={OFFICE.width}
-                            height={OFFICE.height}
-                            loading="lazy"
-                            sizes="(min-width: 1024px) 896px, 100vw"
-                            className="aspect-[16/9] h-auto w-full rounded-2xl object-cover object-[50%_60%] shadow-lg"
-                        />
-                        <figcaption className="mt-2 text-center text-sm text-slate-500">Bayraklı Dedemhan Plaza&apos;daki büro</figcaption>
-                    </figure>
-                </section>
-            )}
+            {SERVICE_PHOTO[s.slug] && (() => {
+                const ph = OFFICE_PHOTOS[SERVICE_PHOTO[s.slug]];
+                return (
+                    <section className="py-10">
+                        <figure className="container mx-auto max-w-4xl px-4">
+                            <Image
+                                src={ph.src}
+                                alt={ph.alt}
+                                width={ph.width}
+                                height={ph.height}
+                                loading="lazy"
+                                sizes="(min-width: 1024px) 896px, 100vw"
+                                className="aspect-[16/9] h-auto w-full rounded-2xl object-cover shadow-lg"
+                                style={{ objectPosition: ph.pos }}
+                            />
+                            <figcaption className="mt-2 text-center text-sm text-slate-500">{ph.caption}</figcaption>
+                        </figure>
+                    </section>
+                );
+            })()}
 
             {/* CTA + Form */}
             <section className="border-y border-slate-200 bg-slate-50 py-12 md:py-16">
