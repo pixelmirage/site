@@ -646,7 +646,7 @@ export const services: Service[] = [
             "Kira ilişkisinden doğan uyuşmazlıklarda dava açmadan önce arabulucuya başvurmak dava şartıdır; başvurmadan açılan dava usulden reddedilir (HUAK m. 18/B, 18/A-2).",
             "İlamsız icra yoluyla tahliye talepleri, yani ödenmeyen kira nedeniyle tahliye talepli takip ve tahliye taahhüdüne dayalı takip, zorunlu arabuluculuk kapsamı dışındadır.",
             "Arabulucu, görevlendirildiği tarihten itibaren üç hafta içinde süreci sonuçlandırır; bu süre zorunlu hallerde en fazla bir hafta uzatılabilir (HUAK m. 18/A-9).",
-            "İlk toplantıya mazeretsiz katılmayan taraf, davayı kazansa bile karşı tarafın yargılama giderlerinin yarısından sorumlu tutulur ve karşı taraf lehine vekâlet ücretinin yarısına hükmedilir (HUAK m. 18/A-11).",
+            "İlk toplantıya mazeretsiz katılmayan taraf, davayı kazansa bile karşı tarafın yargılama giderlerinin yarısından sorumlu tutulur ve kendi lehine vekâlet ücretinin yalnızca yarısına hükmedilir (HUAK m. 18/A-11).",
             "Arabuluculuk bürosuna başvurudan son tutanağın düzenlendiği tarihe kadar zamanaşımı durur ve hak düşürücü süreler işlemez (HUAK m. 18/A-15).",
             "Kira uyuşmazlıklarında anlaşma belgesine, taşınmazın bulunduğu yer sulh hukuk mahkemesinden icra edilebilirlik şerhi alınması zorunludur (HUAK m. 18/B-3).",
         ],
