@@ -396,6 +396,7 @@ export const services: Service[] = [
             { title: "Aidat borcu için Örnek 13 takibi ve tahliye", slug: "aidat-icra-takibi-ornek-13-tahliye" },
             { title: "Örnek 14 takibinde itirazın iptali ve tahliye", slug: "ornek-14-itirazin-iptali-tahliye" },
             { title: "Kira ihtarnamesi nasıl gönderilir?", slug: "kira-ihtarnamesi-nasil-gonderilir" },
+            { title: "Kaç ay kira ödenmezse tahliye edilir?", slug: "kac-ay-kira-odenmezse-tahliye" },
         ],
         waText: "Merhaba, ödenmeyen kira ve icra takibi konusunda görüşmek istiyorum.",
     },
@@ -566,6 +567,7 @@ export const services: Service[] = [
             { title: "Kira bedeli, KDV ve stopaj", slug: "kira-bedeli-kdv-stopaj-net-brut" },
             { title: "Kiracı veya ev sahibi vefat ederse kira sözleşmesi", slug: "kiraci-veya-ev-sahibi-vefat-kira" },
             { title: "İşyeri kirası uyuşmazlıkları", slug: "izmir-isyeri-kira-uyusmazliklari" },
+            { title: "Aidatı kiracı mı ev sahibi mi öder?", slug: "aidat-yan-gider-kiraci-mi-ev-sahibi-mi" },
         ],
         extraLinks: [
             { title: "Kira sözleşmesi örneği", href: "/kira-sozlesmesi-ornegi/" },
