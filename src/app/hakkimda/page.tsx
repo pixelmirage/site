@@ -135,7 +135,7 @@ export default function AboutPage() {
                             </div>
 
                             <div className="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2">
-                                {[OFFICE_PHOTOS.buro, OFFICE_PHOTOS.gorusmeAlani].map((ph) => (
+                                {[OFFICE_PHOTOS.buro, OFFICE_PHOTOS.calismaMasasi].map((ph) => (
                                     <figure key={ph.src}>
                                         <Image
                                             src={ph.src}

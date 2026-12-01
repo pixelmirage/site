@@ -67,12 +67,12 @@ export type SitePhoto = { src: string; width: number; height: number; alt: strin
 export const OFFICE_PHOTOS = {
     giris: { src: "/images/dedemhan-plaza-giris-bayrakli.webp", width: 900, height: 1200, alt: "Bayraklı'daki Dedemhan Plaza'nın bina girişi ve tabelası", caption: "Dedemhan Plaza girişi, Mansuroğlu Mah. 286/3 Sk., Bayraklı", pos: "50% 45%" },
     lobi: { src: "/images/dedemhan-plaza-lobi-bayrakli.webp", width: 900, height: 1200, alt: "Dedemhan Plaza lobisi ve danışma bankosu", caption: "Dedemhan Plaza lobisi", pos: "50% 40%" },
-    calismaMasasi: { src: "/images/izmir-kira-avukati-ofis-calisma-masasi.webp", width: 900, height: 1200, alt: "Av. Mert Kağan Çetin'in bürosunda çalışma masası, görüşme koltukları ve hukuk kitapları", caption: "Bayraklı Dedemhan Plaza'daki büro", pos: "50% 55%" },
+    calismaMasasi: { src: "/images/izmir-kira-avukati-ofis-calisma-masasi.webp", width: 900, height: 1200, alt: "Av. Mert Kağan Çetin'in bürosunda çalışma masası, görüşme koltukları ve hukuk kitapları", caption: "Büroda çalışma masası, görüşme koltukları ve hukuk kitaplığı", pos: "50% 55%" },
     gorusmeAlani: { src: "/images/izmir-kira-avukati-ofis-gorusme-alani.webp", width: 900, height: 1200, alt: "Büroda müvekkil görüşme alanı ve avukatın çalışma masası", caption: "Büroda görüşme alanı", pos: "50% 60%" },
     masa: { src: "/images/izmir-kira-avukati-ofis-masa.webp", width: 900, height: 1200, alt: "Bayraklı'daki büroda avukatın çalışma masası ve görüşme koltukları", caption: "Bayraklı Dedemhan Plaza'daki büro", pos: "50% 50%" },
     buro: { src: OFFICE.src, width: OFFICE.width, height: OFFICE.height, alt: "Av. Mert Kağan Çetin'in Bayraklı Dedemhan Plaza'daki büro odası", caption: "Bayraklı Dedemhan Plaza'daki büro", pos: "50% 60%" },
 } satisfies Record<string, SitePhoto>;
 
-/** Şema için ImageObject listesi (telif ve yazar bilgisiyle). */
-export const OFFICE_PHOTO_OBJECTS = [OFFICE_PHOTOS.giris, OFFICE_PHOTOS.lobi, OFFICE_PHOTOS.calismaMasasi, OFFICE_PHOTOS.gorusmeAlani, OFFICE_PHOTOS.masa]
+/** Şema için ImageObject listesi (telif ve yazar bilgisiyle). Görüşme alanı, OFFICE ile aynı karenin yakın çekimi olduğundan listede yok. */
+export const OFFICE_PHOTO_OBJECTS = [OFFICE_PHOTOS.giris, OFFICE_PHOTOS.lobi, OFFICE_PHOTOS.calismaMasasi, OFFICE_PHOTOS.masa]
     .map((p) => imageObject(p.src, { "width": p.width, "height": p.height, "caption": p.caption }));
