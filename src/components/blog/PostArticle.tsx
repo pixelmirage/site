@@ -1,6 +1,7 @@
 import { isIndexablePost, postHref, type PostData } from "@/lib/blog/utils";
 import { isIctihatPost, ICTIHAT_PATH } from "@/lib/blog/ictihat";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
 import remarkGfm from "remark-gfm";
 import { Calendar, Clock, ChevronLeft, Share2, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -68,6 +69,15 @@ export function postMetadata(post: PostData) {
         ...(isIndexablePost(post) ? {} : { robots: { index: false, follow: true } }),
     };
 }
+
+// Geniş tablolar telefonda kesilmesin: tablo yana kaydırılabilir kutuya alınır
+const mdxComponents = {
+    table: (props: ComponentProps<"table">) => (
+        <div className="table-scroll">
+            <table {...props} />
+        </div>
+    ),
+};
 
 export function PostArticle({ post }: { post: PostData }) {
     const slug = post.slug;
@@ -188,7 +198,7 @@ export function PostArticle({ post }: { post: PostData }) {
 
                     {/* MDX Content Rendering */}
                     <div className={articleProseClasses}>
-                        <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+                        <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} components={mdxComponents} />
                     </div>
 
                     {/* Kaynaklar (otomatik) */}

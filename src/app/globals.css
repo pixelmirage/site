@@ -412,9 +412,23 @@
 .article-prose blockquote li::marker,
 .doc-prose blockquote li::marker { color: var(--secondary); }
 
-/* Blog ve içtihat yazılarında paragraf ve liste metni iki yana yaslı */
-.article-prose p,
-.article-prose li { text-align: justify; hyphens: auto; }
+/* Blog ve içtihat yazılarında paragraf ve liste metni iki yana yaslı (yalnızca tablet ve üstü;
+   dar ekranda kelime araları açıldığı için telefonda sola yaslı). Karar özeti listesi sola yaslı kalır. */
+@media (min-width: 768px) {
+  .article-prose p,
+  .article-prose li { text-align: justify; hyphens: auto; }
+  .article-prose blockquote li { text-align: left; }
+}
+
+/* Geniş tablolar: yana kaydırılabilir kutu */
+.article-prose .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 2rem 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+.article-prose .table-scroll > table { margin: 0; box-shadow: none; }
 
 /* ===== Kira sözleşmesi şablonu (belge görünümü + yazdırma) ===== */
 .kira-doc {
