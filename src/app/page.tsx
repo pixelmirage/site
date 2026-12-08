@@ -1,17 +1,19 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Phone, MapPin, FileText, ShieldCheck, Scale, BookOpen, UserCheck, ArrowRight } from "lucide-react";
+import { Phone, MapPin, FileText, ShieldCheck, BookOpen, ArrowRight } from "lucide-react";
 import { SituationPicker } from "@/components/kira-landing/SituationPicker";
 import { CallbackForm } from "@/components/kira-landing/CallbackForm";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { FAQSchema } from "@/components/seo/FAQSchema";
 import { CTAs, PHONE } from "@/components/kira-landing/CTAs";
-import { services as serviceData, serviceHref, SERVICES_REVIEWED } from "@/lib/services";
+import { services as serviceData, serviceHref } from "@/lib/services";
 import { LAWS, type LawKey } from "@/lib/laws";
 import { GBP_URL, GBP_DIRECTIONS_URL, GBP_EMBED_URL } from "@/lib/gbp";
 import Image from "next/image";
 import { PHOTO, PHOTO_OBJECT, OFFICE_OBJECT, OFFICE_PHOTOS } from "@/lib/photo";
 import { SITE_NAME } from "@/lib/site";
+import { getIctihatPosts } from "@/lib/blog/ictihat";
+import { getListedPosts, postHref } from "@/lib/blog/utils";
 
 const pageTitle = "İzmir Kira Avukatı | Av. Mert Kağan Çetin";
 const pageDescription = "İzmir kira avukatı Av. Mert Kağan Çetin: tahliye, kira tespit, kira uyarlama, kira alacağı ve icra takibi. İzmir genelinde. Tel: 0544 585 46 45";
@@ -66,6 +68,9 @@ const faqs = [
     { question: "2027 yılında kiracı tahliye davası için avukat ücreti ne kadar?", answer: "Tahliye davası avukatlık ücreti; tahliye sebebine, dosyanın kapsamına ve yapılacak işlemlere göre belirlenir. Ücret, ilgili yılda yürürlükte olan Avukatlık Asgari Ücret Tarifesi'nin altında olamaz ve yazılı avukatlık sözleşmesiyle kararlaştırılır. Harç, tebligat ve bilirkişi gibi yargılama giderleri ayrıca doğar. Somut tahliye dosyasına ilişkin ücret ve masraf bilgisi, belgeler incelendikten sonra telefonla ön görüşmede paylaşılabilir." },
 ];
 
+/** Ana sayfanın içeriği en son bu tarihte değişti (hizmet sayfalarının tarihinden bağımsız). */
+const HOME_REVIEWED = "2026-12-08";
+
 const H2 = "text-2xl md:text-4xl font-playfair font-bold text-primary";
 
 /** Ana sayfa metninde atıf yapılan mevzuat (GEO: görünür Kaynaklar + WebPage.citation). */
@@ -84,6 +89,10 @@ function trDate(iso: string): string {
 }
 
 export default function Home() {
+    const ictihatlar = getIctihatPosts();
+    const ictihatCount = ictihatlar.length;
+    const sonKararlar = ictihatlar.slice(0, 4);
+    const blogCount = getListedPosts("blog").length;
     return (
         <div className="bg-white pb-16 lg:pb-0">
             <BreadcrumbSchema
@@ -91,8 +100,8 @@ export default function Home() {
                     { name: "İzmir Kira Avukatı", url: "https://mertkagancetin.com/" },
                 ]}
                 page={{
-                    "lastReviewed": SERVICES_REVIEWED,
-                    "dateModified": SERVICES_REVIEWED,
+                    "lastReviewed": HOME_REVIEWED,
+                    "dateModified": HOME_REVIEWED,
                     "reviewedBy": { "@id": "https://mertkagancetin.com/#person" },
                     "author": { "@id": "https://mertkagancetin.com/#person" },
                     "citation": HOME_SOURCES.map((src) => ({ "@type": "Legislation", "name": LAWS[src.law].name, "url": LAWS[src.law].url })),
@@ -187,7 +196,7 @@ export default function Home() {
                 <div className="container mx-auto max-w-3xl px-4">
                     <div className="rounded-2xl border border-secondary/40 bg-secondary/5 p-6">
                         <h2 id="kisaca" className="mb-2 font-playfair text-xl font-bold text-primary md:text-2xl">Kısaca</h2>
-                        <p className="mb-4 text-sm text-slate-500">Yazan: <Link href="/hakkimda/" rel="author" className="font-semibold text-primary underline-offset-2 hover:underline">Av. Mert Kağan Çetin</Link> (İzmir Barosu, Sicil No 15556) · Son güncelleme: <time dateTime={SERVICES_REVIEWED}>{trDate(SERVICES_REVIEWED)}</time></p>
+                        <p className="mb-4 text-sm text-slate-500">Yazan: <Link href="/hakkimda/" rel="author" className="font-semibold text-primary underline-offset-2 hover:underline">Av. Mert Kağan Çetin</Link> (İzmir Barosu, Sicil No 15556) · Son güncelleme: <time dateTime={HOME_REVIEWED}>{trDate(HOME_REVIEWED)}</time></p>
                         <ul className="space-y-3 text-slate-700">
                             {[
                                 "Av. Mert Kağan Çetin, İzmir Barosu'na 15556 sicil numarasıyla kayıtlı, ofisi Bayraklı'da (Dedemhan Plaza) bulunan ve çalışmalarını kira hukukuna odaklayan avukattır.",
@@ -233,53 +242,73 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Neden */}
-            <section className="py-12 md:py-20" aria-labelledby="neden">
+            {/* Doğrulama (E-E-A-T: iddia yerine bağımsız olarak kontrol edilebilir bilgi) */}
+            <section className="py-12 md:py-20" aria-labelledby="dogrulama">
                 <div className="container mx-auto max-w-5xl px-4">
-                    <h2 id="neden" className={`${H2} mb-8 text-center`}>Neden Av. Mert Kağan Çetin ile çalışmalısınız?</h2>
+                    <h2 id="dogrulama" className={`${H2} mb-3 text-center`}>Bilgilerimi nasıl doğrulayabilirsiniz?</h2>
+                    <p className="mx-auto mb-8 max-w-2xl text-center text-slate-600">Bu sitede yazan bilgilerin bir kısmını bağımsız kaynaklardan, bir kısmını da yayımlanan içeriklerin kendisinden kontrol edebilirsiniz.</p>
                     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <li className="flex gap-4 rounded-xl border border-slate-200 p-5">
-                            <Scale className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Kira uyuşmazlıklarına odaklı çalışma</h3><p className="text-slate-700">Çalışmalarımın ağırlıklı kısmını kira hukuku oluşturur. Tahliye, kira tespit, kira uyarlama ve kira alacağı dosyalarında sürecin her aşamasını ve dikkat edilmesi gereken usul kurallarını yakından takip ederim.</p></div>
-                        </li>
-                        <li className="flex gap-4 rounded-xl border border-slate-200 p-5">
-                            <FileText className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Dosyanıza özel strateji</h3><p className="text-slate-700">Her dosyada önce sözleşmeyi, ihtarları ve süreleri incelerim. Hak kaybına yol açabilecek süre ve usul hatalarını baştan tespit eder, dosyanız için net bir yol haritası çıkarırım.</p></div>
+                            <ShieldCheck className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Baro kaydı</h3><p className="text-slate-700">İzmir Barosu sicil numaram 15556, Türkiye Barolar Birliği sicil numaram 162439&apos;dur. Kayıt, <a href="https://www.barobirlik.org.tr/AvukatArama/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">TBB Avukat Arama</a> ve <a href="https://www.izmirbarosu.org.tr/BaroLevha.aspx" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">İzmir Barosu Baro Levhası</a> ekranlarından ad veya sicil numarasıyla sorgulanabilir.</p></div>
                         </li>
                         <li className="flex gap-4 rounded-xl border border-slate-200 p-5">
                             <BookOpen className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Güncel içtihada dayalı değerlendirme</h3><p className="text-slate-700">Hukuki değerlendirmelerimi Yargıtay ve Bölge Adliye Mahkemelerinin güncel kira kararlarına dayandırırım; böylece dosyanız mahkemelerin bugün uyguladığı ölçütlere göre hazırlanır.</p></div>
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Yayımlanan karar notları</h3><p className="text-slate-700">Sitede Yargıtay ve bölge adliye mahkemesi kararlarını inceleyen {ictihatCount} karar notu yayımlanmıştır. Her notta kararın künyesi (mahkeme, esas ve karar numarası, tarih) gösterilir. Tüm notlar <Link href="/kira-hukuku-ictihatlari/" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">kira hukuku içtihatları</Link> sayfasındadır.</p></div>
                         </li>
                         <li className="flex gap-4 rounded-xl border border-slate-200 p-5">
-                            <UserCheck className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Bizzat takip, açık iletişim</h3><p className="text-slate-700">Dosyanızla doğrudan ben ilgilenirim. Her aşamada ne yapıldığını, sıradaki adımı ve olası sonuçları size açıkça bildiririm.</p></div>
+                            <FileText className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Kaynak gösterilen rehber yazılar</h3><p className="text-slate-700">{blogCount} rehber yazıda dayanılan kanun maddeleri parantez içinde gösterilir ve yazı sonunda mevzuat.gov.tr&apos;deki güncel metne bağlantı verilir. Yazılar <Link href="/blog/" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">blog</Link> sayfasında listelenir.</p></div>
+                        </li>
+                        <li className="flex gap-4 rounded-xl border border-slate-200 p-5">
+                            <MapPin className="h-7 w-7 flex-shrink-0 text-secondary" aria-hidden="true" />
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Ofis adresi</h3><p className="text-slate-700">Ofis Bayraklı&apos;da, Dedemhan Plaza&apos;dadır. Adres ve konum <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">Google Haritalar</a> kaydından görüntülenebilir; özgeçmiş bilgileri <Link href="/hakkimda/" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">Hakkımda</Link> sayfasındadır.</p></div>
                         </li>
                     </ul>
                 </div>
             </section>
 
-            {/* Seçerken */}
+            {/* Son karar notları (özgün içerik ana sayfadan erişilebilir) */}
+            <section className="pb-12 md:pb-20" aria-labelledby="son-kararlar">
+                <div className="container mx-auto max-w-3xl px-4">
+                    <h2 id="son-kararlar" className={`${H2} mb-6`}>Son karar notları</h2>
+                    <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200">
+                        {sonKararlar.map((p) => (
+                            <li key={p.slug} className="p-5">
+                                <Link href={postHref(p)} className="text-lg font-semibold text-primary underline-offset-4 hover:underline">{p.title}</Link>
+                                {p.decision.court && (
+                                    <p className="mt-1 text-sm text-slate-500">{p.decision.court}{p.decision.esas ? `, E. ${p.decision.esas}` : ""}{p.decision.karar ? `, K. ${p.decision.karar}` : ""}{p.decision.tarih ? `, ${p.decision.tarih}` : ""}</p>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-4 text-right"><Link href="/kira-hukuku-ictihatlari/" className="inline-flex items-center gap-1 font-semibold text-primary hover:text-secondary">Tüm karar notları <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
+                </div>
+            </section>
+
+            {/* Seçerken (tarafsız kontrol listesi) */}
             <section id="secerken" className="border-y border-slate-200 bg-slate-50 py-12 md:py-20" aria-labelledby="secerken-baslik">
                 <div className="container mx-auto max-w-3xl px-4">
-                    <h2 id="secerken-baslik" className={`${H2} mb-8 text-center`}>İzmir kira avukatı seçerken nelere dikkat etmelisiniz?</h2>
+                    <h2 id="secerken-baslik" className={`${H2} mb-8 text-center`}>İzmir&apos;de kira avukatı seçerken neleri kontrol edebilirsiniz?</h2>
                     <ol className="space-y-3">
                         <li className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
                             <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white" aria-hidden="true">1</span>
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Kira hukukunda ne kadar yoğun çalıştığına bakın</h3><p className="text-slate-700">Kira davalarında ihtar süreleri, dava açma süreleri ve zorunlu arabuluculuk gibi usul kuralları sonucu doğrudan belirler. Bu alanda düzenli dosya takip eden bir avukat, süre ve usul hatalarını baştan önler.</p></div>
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Baro kaydını doğrulayın</h3><p className="text-slate-700">Görüştüğünüz kişinin avukat olduğunu ve hangi baroya kayıtlı olduğunu Türkiye Barolar Birliği veya ilgili baronun levha ekranından ad ya da sicil numarasıyla kontrol edebilirsiniz.</p></div>
                         </li>
                         <li className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
                             <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white" aria-hidden="true">2</span>
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Dosyanızı kimin takip edeceğini sorun</h3><p className="text-slate-700">Görüşme yaptığınız avukatın dosyanızla bizzat ilgilenip ilgilenmeyeceğini ve kime ulaşacağınızı en başta netleştirin.</p></div>
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Dosyanızı kimin takip edeceğini sorun</h3><p className="text-slate-700">Görüştüğünüz avukatın dosyanızla bizzat ilgilenip ilgilenmeyeceğini ve süreç boyunca kime ulaşacağınızı en başta netleştirin.</p></div>
                         </li>
                         <li className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
                             <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white" aria-hidden="true">3</span>
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Ücret ve masrafları baştan netleştirin</h3><p className="text-slate-700">Avukatlık ücreti, yargılama masrafları ve ödeme şekli işe başlamadan önce açıkça konuşulmalı; süreçte hangi kalemlerin çıkabileceğini önceden bilmelisiniz.</p></div>
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Ücret ve masrafları yazılı netleştirin</h3><p className="text-slate-700">Avukatlık ücreti, yargılama masrafları ve hangi aşamaların (arabuluculuk, dava, istinaf, icra) kapsamda olduğu yazılı avukatlık sözleşmesinde açıkça yer almalıdır.</p></div>
                         </li>
                         <li className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
                             <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white" aria-hidden="true">4</span>
-                            <div><h3 className="mb-1 text-lg font-bold text-primary">Size gerçekçi bir değerlendirme sunulmasını bekleyin</h3><p className="text-slate-700">Hiçbir avukat dava sonucunu garanti edemez. Dosyanızın güçlü ve zayıf yönlerini açıkça anlatan, riskleri saklamayan bir değerlendirme isteyin.</p></div>
+                            <div><h3 className="mb-1 text-lg font-bold text-primary">Sonuç vaadine değil, değerlendirmeye bakın</h3><p className="text-slate-700">Hiçbir avukat dava sonucunu garanti edemez. Dosyanın süreleri, güçlü ve zayıf yönleri ile risklerinin açıkça anlatılmasını isteyin.</p></div>
                         </li>
                     </ol>
+                    <p className="mt-5 text-slate-700">Vekâletnamede bulunması gereken yetkiler ve ilk görüşmeye hazırlanacak belgeler <Link href="/blog/izmir-kira-avukati-secerken/" className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary">avukatla çalışmadan önce kontrol listesi</Link> yazısında ayrıntılı olarak anlatılmıştır.</p>
                     <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br from-primary to-slate-800 p-6 text-center text-white">
                         <p className="text-lg font-semibold">Dosyanızı telefonla ön görüşmede birlikte değerlendirelim.</p>
                         <CTAs />
@@ -378,6 +407,24 @@ export default function Home() {
                             </details>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* İçerik ilkeleri (Google "Kim, nasıl, neden") */}
+            <section className="py-12 md:py-16" aria-labelledby="icerik-ilkeleri">
+                <div className="container mx-auto max-w-3xl px-4">
+                    <h2 id="icerik-ilkeleri" className={`${H2} mb-4`}>Bu sitedeki içerikler nasıl hazırlanıyor?</h2>
+                    <ul className="space-y-3 text-[1.0625rem] leading-8 text-slate-700">
+                        {[
+                            "Rehber yazılar ve karar notları Av. Mert Kağan Çetin tarafından yayımlanır ve yayından önce kontrol edilir.",
+                            "Karar notları, kararın tam metni okunarak yazılır. Notta kararın künyesi gösterilir; taraf adları ve kimliği açığa çıkaracak bilgiler yer almaz.",
+                            "Yazılarda dayanılan kanun maddeleri mevzuat.gov.tr'deki güncel metinle karşılaştırılır ve kaynak olarak bağlantı verilir.",
+                            "Kanun değişikliği veya yeni bir karar bir yazıyı etkilediğinde yazı güncellenir. Son güncelleme tarihi yalnızca içerik değiştiğinde değişir.",
+                            "İçerikler genel bilgilendirme amaçlıdır; somut bir uyuşmazlıkta süreler ve şartlar dosyadaki belgelere göre ayrıca değerlendirilir.",
+                        ].map((t) => (
+                            <li key={t} className="flex gap-3"><ShieldCheck className="mt-2 h-4 w-4 flex-shrink-0 text-secondary" aria-hidden="true" /><span>{t}</span></li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 
