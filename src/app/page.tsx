@@ -268,6 +268,19 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* Deneyim (avukatın kendi gözlemleri; metin avukat tarafından onaylandı) */}
+            <section className="pb-12 md:pb-20" aria-labelledby="deneyim">
+                <div className="container mx-auto max-w-3xl px-4">
+                    <h2 id="deneyim" className={`${H2} mb-6`}>Uygulamada sık karşılaştığım durumlar</h2>
+                    <ul className="space-y-4 text-[1.0625rem] leading-8 text-slate-700">
+                        <li className="border-l-4 border-secondary pl-4"><strong className="text-primary">Düşük kalan kira bedeli:</strong> Beş yıl geçtikten sonra kira bedelinin piyasanın çok gerisinde kalması.</li>
+                        <li className="border-l-4 border-secondary pl-4"><strong className="text-primary">Boş tahliye taahhütnamesi:</strong> Kiracıya boş olarak imzalatılmış tahliye taahhütnameleri.</li>
+                        <li className="border-l-4 border-secondary pl-4"><strong className="text-primary">Bölge adliye mahkemeleri arasındaki farklı kararlar:</strong> Dava açarken karşılaşılan en büyük güçlük, kira hukukunda bölge adliye mahkemesi daireleri arasındaki çelişkili kararlar. Aynı konuda İzmir&apos;deki daire bir yönde, İstanbul&apos;daki daire başka bir yönde karar verebiliyor.</li>
+                        <li className="border-l-4 border-secondary pl-4"><strong className="text-primary">Değişen içtihat:</strong> Daireler görüşlerini de sık değiştirebiliyor. Bu nedenle güncel kararları takip etmek büyük önem taşıyor.</li>
+                    </ul>
+                </div>
+            </section>
+
             {/* Son karar notları (özgün içerik ana sayfadan erişilebilir) */}
             <section className="pb-12 md:pb-20" aria-labelledby="son-kararlar">
                 <div className="container mx-auto max-w-3xl px-4">
